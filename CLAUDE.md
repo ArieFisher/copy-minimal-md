@@ -69,6 +69,26 @@ Branch names take a standard prefix — `feature/`, `bugfix/`, `hotfix/`,
 `release/`, `docs/`, `chore/` — and the rest names the change:
 `bugfix/inspector-absent-entries`.
 
+Work on a branch, never on `main`. Start each branch from a fresh `main`:
+
+```sh
+git checkout main
+git pull --prune --ff-only origin main
+```
+
+Commit or stash work in progress first.
+
+Then delete local branches whose branch on GitHub is gone:
+
+```sh
+git for-each-ref --format='%(refname:short) %(upstream:track)' refs/heads/ \
+  | awk '$2 == "[gone]" {print $1}' \
+  | xargs -r git branch -D
+```
+
+`-D` is needed: a squash merge leaves the local branch looking unmerged. This
+removes local copies only, and only of branches GitHub has already deleted.
+
 Commits are authored by the repository owner:
 
 ```sh
@@ -219,8 +239,9 @@ stays as it is. That covers:
 - **Merged and closed pull requests** — body, title, comments. Not to fix a
   footer, not to correct a typo, not to bring one in line with a convention
   adopted later.
-- **Merged branches** — do not commit to them, rewrite them, rebase them or
-  delete them.
+- **Merged branches** on GitHub — do not commit to them, rewrite them, rebase
+  them or delete them. Local copies of branches GitHub has already deleted
+  are the exception: the cleanup under Branches removes them.
 - **Merged commits, tags, released versions** — the same.
 
 New rules apply to new work. A convention adopted today does not reach back.

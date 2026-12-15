@@ -10,5 +10,4 @@ test-results/
 docs/private/
 
 # Antigravity Agent
-.agent/*
-!.agent/rules/
+.agent/

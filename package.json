@@ -1,6 +1,6 @@
 {
   "name": "copy-minimal-md",
-  "version": "0.14.6",
+  "version": "0.14.7",
   "private": true,
   "description": "Docs Markdown Cleaner Chrome extension — test harness",
   "scripts": {
